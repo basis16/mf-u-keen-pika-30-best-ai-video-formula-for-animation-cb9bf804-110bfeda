@@ -1,29 +1,37 @@
-#!/usr/bin/env python3
-"""Entry: Best AI Video Formula for Animation — Lock Character, Sound & Quality.
+"""Write the Lantern-Loop AI animation formula to /output/entry.txt.
 
-Writes the formula to /output/entry.txt (gate: UTF-8, 1-1000 chars).
-No network, no external dependencies, stdlib only.
+Stdlib only, no network, deterministic: the same text on every run.
+The text must stay inside the gate (1-1000 UTF-8 chars, not blank).
 """
 
 import os
 
-ENTRY = """RAIN LANTERN FORMULA — same character, sound & look in every scene.
-TEMPLATE: [CHAR SHEET]+[ACTION]+[PLACE], Pixar 3D, warm light, 9:16, 24fps, seed 4721, motion 0.5x. Paste the sheet verbatim.
-CHARACTER LOCK: Milo = small orange tabby, big green eyes, blue knitted scarf. Seed 4721 fixed. Same ref milo_ref.png every prompt. Regen on drift.
-SOUND LOCK: one voice/character: Milo = warm soft meow (milo_v1). SFX: soft rain loop. Music: gentle piano 72 BPM, same track. Mix: voice -6dB, rain -18dB, piano -24dB.
-QUALITY LOCK: 1080x1920, 24fps, one style (Pixar 3D), no fast cuts. Negative: no extra limbs, no drift, no flicker.
-WORKFLOW: 1 sheet+ref 2 lock seed 3 gen scene 4 check vs ref 5 last frame of N = first frame of N+1 6 sound pass 7 export. TOOLS: image gen, video gen (Kling/Runway/Pika), ElevenLabs, Resolve.
-SCENES — Milo & the Rain Lantern: S1 walks in rain, lantern unlit. S2 lantern lights warm gold, rain turns to sparkles. S3 shares light with friends under one umbrella."""
+ENTRY = """THE LANTERN-LOOP FORMULA — one cat, one sound, one look, repeatable.
+
+TEMPLATE: [LOCKED CHAR] does [ONE ACTION] in [PLACE], [LIGHT], [STYLE], [CAMERA] — same order every scene.
+
+CHARACTER LOCK: Milo — small orange tabby, big green eyes, blue knitted scarf. One sheet, seed 4721, same reference image in every scene; reject drifted frames.
+
+SOUND LOCK: Milo: one warm meow voice. Sound bed: one soft rain loop under one gentle piano motif, mixed once at -14 LUFS and reused.
+
+QUALITY LOCK: 9:16, 24fps, Pixar-style 3D, soft warm light. One style tag, seed 4721; slow push-in only, 2s holds, no whip pans; drifted shots regenerated on the same seed.
+
+WORKFLOW: 1 lock sheet + seed; 2 write prompts; 3 generate; 4 check locks; 5 mix sound; 6 carry last frame + reference to the next scene.
+
+TOOLS: seed-locked image-to-video gen, DAW, frame checker.
+
+SCENES: 1 Milo walks in rain, lantern unlit. 2 Lantern glows warm gold, rain turns to sparkles. 3 Milo shares the light with friends under one umbrella."""
+
+OUT = "/output/entry.txt"
 
 
 def main() -> None:
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= 1000, f"entry length {len(text)} out of gate range"
-    assert text.strip(), "entry must not be only whitespace"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"wrote /output/entry.txt ({len(text)} chars)")
+    assert 1 <= len(ENTRY) <= 1000, f"entry length {len(ENTRY)} outside gate"
+    assert ENTRY.strip(), "entry must not be only whitespace"
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    print(f"wrote {OUT} ({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
